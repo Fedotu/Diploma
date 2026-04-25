@@ -3,3 +3,8 @@ requests
 pytest
 allure-pytest
 python-dotenv
+'''
+typing_extensions — это библиотека-бэкпорт (backport) для Python.
+Она позволяет использовать новейшие возможности аннотаций типов
+из будущих версий Python в более старых версиях (начиная с Python 3.8+)
+'''

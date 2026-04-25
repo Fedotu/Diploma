@@ -30,7 +30,7 @@ class MovieApiClient:
         return response
 
     @allure.step("Выполняем поиск фильма '{film_name}'")
-    def search_movie(self, film_name: str):
+    def search_movie(self, film_name: str) -> tuple:
         """Поиск фильма"""
         url = f"{self.base_url}/movie/search"
         params = {"query": film_name}

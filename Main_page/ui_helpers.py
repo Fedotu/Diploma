@@ -16,7 +16,7 @@ class KinopoiskHelpers:
         """Обработка капчи, если она появилась"""
         try:
             # Проверяем, есть ли кнопка "Я человек" (капча)
-            captcha_button = WebDriverWait(self.driver, 5).until(
+            captcha_button = WebDriverWait(self.driver, 2).until(
                 EC.element_to_be_clickable((By.ID, "js-button"))
             )
             with allure.step("Проверить капчу"):
@@ -28,28 +28,16 @@ class KinopoiskHelpers:
                 captcha_button.click()
 
         except TimeoutException:
-            # Если капчи нет, просто продолжаем(скриншот)
-            with allure.step("Капча не обнаружена"):  # или pass
-                allure.attach(
-                    self.driver.get_screenshot_as_png(),
-                    name="Скриншот - капча отсутствует",
-                    attachment_type=allure.attachment_type.PNG
-                )
-            # pass
+            # Если капчи нет, просто продолжаем
+            pass
         except NoSuchElementException:
-            # Элемент капчи не найден(скриншот)
-            with allure.step("Элемент капчи не найден"):  # или pass
-                allure.attach(
-                    self.driver.get_screenshot_as_png(),
-                    name="Скриншот - элемент капчи не найден",
-                    attachment_type=allure.attachment_type.PNG
-                )
-            # pass
+            # Элемент капчи не найден
+            pass
 
     def close_ad_banner(self):
         """Закрытие рекламного баннера, если он есть"""
         try:
-            close_button = WebDriverWait(self.driver, 5).until(
+            close_button = WebDriverWait(self.driver, 2).until(
                 EC.element_to_be_clickable(
                     (By.CSS_SELECTOR, '.styles_root__mwAP6'))
             )
@@ -63,8 +51,7 @@ class KinopoiskHelpers:
                 close_button.click()
         except TimeoutException:
             # Элемент баннера не найден(скриншот)
-            with allure.step("Рекламный баннер не обнаружен"):
-                pass
+            pass
 
     def prepare_page(self):
         """Подготовка страницы: обработка капчи и закрытие баннера"""
